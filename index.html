@@ -34,10 +34,12 @@
   .hint{font-size:clamp(18px,1.8vw,26px);color:var(--gold-soft);margin-top:12px}
 
   /* коза біля таблички */
-  .hero{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,30px);margin-bottom:clamp(40px,5vw,70px)}
-  .hero .plate{margin-bottom:0}
-  .goat{height:clamp(300px,34vw,520px);width:auto;flex:none;margin-bottom:-20px;
-    filter:drop-shadow(0 16px 24px rgba(0,0,0,.5));transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
+  .hero{display:flex;justify-content:center;margin-bottom:clamp(40px,5vw,70px)}
+  .hero .plate{margin-bottom:0;max-width:1440px;width:100%;display:flex;align-items:flex-end;gap:clamp(16px,2.5vw,40px);
+    padding:clamp(22px,3vw,40px) clamp(22px,3.5vw,56px) 0 clamp(16px,2vw,32px);overflow:visible}
+  .ptext{flex:1;min-width:0;padding-bottom:clamp(22px,3vw,40px);align-self:center}
+  .goat{width:clamp(230px,28vw,430px);height:auto;align-self:stretch;object-fit:contain;object-position:50% 100%;flex:none;margin-top:-50px;position:relative;z-index:3;translate:clamp(-70px,-4vw,-30px) clamp(24px,2.6vw,44px);
+    filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
   /* коза танцює біля листа */
   .cardWrap{position:relative;z-index:1;display:flex;justify-content:center}
@@ -141,7 +143,7 @@
   footer{position:relative;z-index:2;text-align:center;font-size:clamp(18px,1.8vw,26px);font-weight:600;color:var(--gold-soft);text-shadow:0 2px 8px rgba(0,0,0,.7);padding-bottom:120px}
 
   @media (max-width:760px){
-    .hero{flex-direction:column;align-items:center} .goat{height:240px;margin-bottom:-10px}
+    .hero .plate{flex-direction:column;align-items:center;padding:0 18px} .goat{height:230px;width:auto;align-self:center;margin-top:12px;translate:0 0} .ptext{padding-bottom:22px}
     .card{width:94vw;margin-top:60px;height:calc(100dvh - 100px)!important} .dancer{height:150px;bottom:auto;top:-62px} .dancer.left{left:2%} .dancer.right{right:2%}
     .card{width:94vw;aspect-ratio:auto;height:calc(100dvh - 40px);overflow:hidden;padding:64px 30px 40px}
     .card h2{font-size:34px;margin-bottom:6px} .card .role{font-size:12px;margin-bottom:16px}
@@ -167,12 +169,14 @@
 
 <main>
   <div class="hero">
-    <img class="goat" src="goat.webp?v=1" alt="Святкова коза">
   <div class="plate">
-    <div class="from">Від команди Online &amp; Offline Care team</div>
-    <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
-    <div class="to">NonUA accounting team, ці конвертики — для вас. У кожному — особливе побажання.</div>
-    <div class="hint">Натисни на свій конвертик 🎁 (і не забудь увімкнути звук)</div>
+    <img class="goat" src="goat.webp?v=1" alt="Святкова коза">
+    <div class="ptext">
+      <div class="from">Від команди Online &amp; Offline Care team</div>
+      <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
+      <div class="to">NonUA accounting team, ці конвертики — для вас. У кожному — особливе побажання.</div>
+      <div class="hint">Натисни на свій конвертик 🎁 (і не забудь увімкнути звук)</div>
+    </div>
   </div>
   </div>
 
