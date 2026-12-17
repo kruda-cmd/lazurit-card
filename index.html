@@ -35,12 +35,25 @@
 
   /* коза біля таблички */
   .hero{display:flex;justify-content:center;margin-bottom:clamp(40px,5vw,70px)}
-  .hero .plate{margin-bottom:0;max-width:1440px;width:100%;display:flex;align-items:flex-end;gap:clamp(16px,2.5vw,40px);
+  .hero .plate{margin-bottom:0;max-width:1440px;width:100%;display:flex;align-items:flex-end;gap:clamp(0px,1vw,16px);position:relative;
     padding:clamp(22px,3vw,40px) clamp(22px,3.5vw,56px) 0 clamp(16px,2vw,32px);overflow:visible}
-  .ptext{flex:1;min-width:0;padding-bottom:clamp(22px,3vw,40px);align-self:center}
-  .goat{width:clamp(230px,28vw,430px);height:auto;align-self:stretch;object-fit:contain;object-position:50% 100%;flex:none;margin-top:-50px;position:relative;z-index:3;translate:clamp(-70px,-4vw,-30px) clamp(24px,2.6vw,44px);
+  .ptext{flex:1;min-width:0;padding:0 clamp(10px,2.5vw,48px) clamp(22px,3vw,40px) clamp(0px,1vw,16px);align-self:center}
+  .goatBox{position:relative;z-index:3;flex:none;align-self:stretch;width:clamp(230px,28vw,430px);margin-top:-50px;
+    translate:clamp(-70px,-4vw,-30px) clamp(24px,2.6vw,44px)}
+  .goat{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
     filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
   @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
+  /* вогники навколо кози */
+  .goatBox::before{content:'';position:absolute;left:-10%;right:-10%;top:5%;bottom:-2%;z-index:0;pointer-events:none;
+    background:radial-gradient(ellipse 50% 55% at 50% 58%,rgba(255,210,120,.55),rgba(255,170,60,.22) 55%,transparent 78%);
+    animation:halo 4s ease-in-out infinite}
+  @keyframes halo{0%,100%{opacity:.75}50%{opacity:1}}
+  .gl{position:absolute;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%);
+    background:radial-gradient(circle,#fff 0 22%,var(--c) 45%,transparent 72%);box-shadow:0 0 14px 5px var(--c),0 0 30px 8px rgba(255,200,90,.35);
+    animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--dl)}
+  .gl.star{border-radius:0;box-shadow:none;background:radial-gradient(circle,#fff 0 18%,var(--c) 35%,transparent 70%);
+    clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+  @keyframes twinkle{0%,100%{opacity:.3;scale:.7}50%{opacity:1;scale:1.25}}
   /* коза танцює біля листа */
   .cardWrap{position:relative;z-index:1;display:flex;justify-content:center}
   .dancer{position:absolute;z-index:2;bottom:-2%;height:54%;width:auto;pointer-events:none;
@@ -143,7 +156,7 @@
   footer{position:relative;z-index:2;text-align:center;font-size:clamp(18px,1.8vw,26px);font-weight:600;color:var(--gold-soft);text-shadow:0 2px 8px rgba(0,0,0,.7);padding-bottom:120px}
 
   @media (max-width:760px){
-    .hero .plate{flex-direction:column;align-items:center;padding:0 18px} .goat{height:230px;width:auto;align-self:center;margin-top:12px;translate:0 0} .ptext{padding-bottom:22px}
+    .hero .plate{flex-direction:column;align-items:center;padding:0 18px} .goatBox{width:auto;height:230px;align-self:center;margin-top:12px;translate:0 0} .goat{width:auto} .ptext{padding-bottom:22px}
     .card{width:94vw;margin-top:60px;height:calc(100dvh - 100px)!important} .dancer{height:150px;bottom:auto;top:-62px} .dancer.left{left:2%} .dancer.right{right:2%}
     .card{width:94vw;aspect-ratio:auto;height:calc(100dvh - 40px);overflow:hidden;padding:64px 30px 40px}
     .card h2{font-size:34px;margin-bottom:6px} .card .role{font-size:12px;margin-bottom:16px}
@@ -170,7 +183,7 @@
 <main>
   <div class="hero">
   <div class="plate">
-    <img class="goat" src="goat.webp?v=1" alt="Святкова коза">
+    <div class="goatBox" id="goatBox"><img class="goat" src="goat.webp?v=1" alt="Святкова коза"></div>
     <div class="ptext">
       <div class="from">Від команди Online &amp; Offline Care team</div>
       <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
@@ -332,6 +345,22 @@ document.querySelectorAll('.env').forEach(el=>{
   el.addEventListener('mouseleave',()=>clearInterval(t));
   el.addEventListener('click',()=>clearInterval(t));
 });
+
+
+// Вогники навколо кози
+(function(){
+  const box=document.getElementById('goatBox'), C=['#ffd76a','#fff1c2','#ffb347','#ffe9a8','#ff9a8a'];
+  for(let k=0;k<60;k++){
+    const e=document.createElement('span'); const star=Math.random()<.3;
+    e.className='gl'+(star?' star':'');
+    // по еліпсу навколо фігури, трохи хаотично
+    const a=Math.random()*6.283, r=.3+Math.random()*.42;
+    const x=50+Math.cos(a)*r*100*.62, y=55+Math.sin(a)*r*100*.55;
+    const sz=(star?16:7)+Math.random()*(star?14:9);
+    e.style.cssText=`left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;--c:${C[k%C.length]};--t:${(1.6+Math.random()*2.4).toFixed(2)}s;--dl:-${(Math.random()*3).toFixed(2)}s;z-index:${Math.random()<.3?3:1}`;
+    box.appendChild(e);
+  }
+})();
 
 // Сніг
 const cv=document.getElementById('snow'), cx=cv.getContext('2d'); let flakes=[];
