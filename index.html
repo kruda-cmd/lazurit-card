@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Новорічна листівка для NonUA accounting team</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --red:#b3121f; --red-dark:#6e0710; --red-deep:#4a0309;
+    --gold:#f3c35b; --gold-soft:#ffe3a3; --cream:#fff6e6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Unbounded',sans-serif;color:var(--cream);
+    background:radial-gradient(ellipse at 50% 0%,#d11a2a 0%,var(--red) 35%,var(--red-dark) 75%,var(--red-deep) 100%) fixed;
+    overflow-x:hidden;
+  }
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
+
+  /* гірлянда */
+  .garland{position:relative;z-index:2;height:44px;display:flex;justify-content:space-around;
+    padding:0 2vw;border-top:2px solid rgba(0,0,0,.35)}
+  .garland i{width:12px;height:18px;border-radius:50%;margin-top:8px;display:block;
+    animation:blink 2.4s infinite ease-in-out;box-shadow:0 0 12px currentColor}
+  .garland i:nth-child(4n+1){color:#ffd25e;background:#ffd25e}
+  .garland i:nth-child(4n+2){color:#5ee07a;background:#5ee07a;animation-delay:.6s}
+  .garland i:nth-child(4n+3){color:#5ec8ff;background:#5ec8ff;animation-delay:1.2s}
+  .garland i:nth-child(4n+4){color:#ff8fd0;background:#ff8fd0;animation-delay:1.8s}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+  main{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:18px 18px 70px;text-align:center}
+  .from{font-size:clamp(11px,1.4vw,14px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);opacity:.9}
+  h1{font-weight:800;font-size:clamp(30px,6vw,64px);line-height:1.05;margin:14px 0 6px;
+    color:var(--gold);text-shadow:0 3px 0 var(--red-deep),0 0 30px rgba(243,195,91,.35)}
+  h1 small{display:block;font-weight:400;font-size:.45em;color:var(--cream);margin-top:10px;text-shadow:none}
+  .to{font-size:clamp(13px,1.8vw,18px);margin:14px auto 6px;max-width:680px;line-height:1.5}
+  .hint{font-size:12px;opacity:.75;margin-bottom:26px}
+
+  /* конверти */
+  .row{display:grid;gap:22px;justify-items:center}
+  .row.lead{grid-template-columns:1fr;margin-bottom:34px}
+  .row.team{grid-template-columns:repeat(5,1fr);margin-bottom:22px}
+  .env{position:relative;width:100%;max-width:190px;aspect-ratio:3/2;cursor:pointer;perspective:700px;
+    border:none;background:none;font:inherit;color:inherit;transition:transform .25s}
+  .env:hover{transform:translateY(-6px) rotate(-1deg)}
+  .env:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:8px}
+  .lead .env{max-width:300px}
+  .env .back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#e23a3f,#a10e1a);
+    box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 2px rgba(243,195,91,.55)}
+  .env .letter{position:absolute;left:8%;right:8%;top:10%;height:80%;background:var(--cream);border-radius:4px;
+    transition:transform .6s .25s ease;z-index:1;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .env .front{position:absolute;inset:0;border-radius:8px;z-index:2;
+    background:linear-gradient(200deg,#d42630,#8f0b16);
+    clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%)}
+  .env .flap{position:absolute;left:0;right:0;top:0;height:58%;z-index:3;transform-origin:top;
+    background:linear-gradient(180deg,#c81c27,#9b0d18);clip-path:polygon(0 0,100% 0,50% 100%);
+    transition:transform .5s ease, z-index 0s .25s;border-top:2px solid var(--gold)}
+  .env .seal{position:absolute;left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);z-index:4;
+    border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 45%,#b8862a);
+    box-shadow:0 3px 8px rgba(0,0,0,.4);display:grid;place-items:center;color:var(--red-dark);
+    font-size:clamp(12px,2vw,20px);transition:opacity .3s}
+  .env .name{position:absolute;left:0;right:0;bottom:8%;z-index:4;font-size:clamp(10px,1.2vw,13px);
+    font-weight:600;color:var(--gold-soft);letter-spacing:.04em}
+  .lead .env .name{font-size:clamp(12px,1.6vw,16px)}
+  .env.open .flap{transform:rotateX(180deg);z-index:0}
+  .env.open .seal{opacity:0}
+  .env.open .letter{transform:translateY(-38%)}
+  .env.opened::after{content:'✓ відкрито';position:absolute;right:-6px;top:-10px;z-index:5;font-size:10px;
+    background:var(--gold);color:var(--red-dark);padding:3px 7px;border-radius:20px;font-weight:600}
+
+  /* листівка */
+  .modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;
+    background:rgba(40,0,5,.72);backdrop-filter:blur(3px)}
+  .modal.show{display:flex}
+  .card{position:relative;max-width:560px;width:100%;background:var(--cream);color:#4a0a10;border-radius:14px;
+    padding:38px 30px 30px;text-align:center;box-shadow:0 25px 60px rgba(0,0,0,.5);
+    border:3px solid var(--gold);outline:6px solid var(--red);animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
+  @keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}to{transform:none;opacity:1}}
+  .card .deco{font-size:26px;letter-spacing:10px}
+  .card h2{font-size:clamp(24px,5vw,34px);font-weight:800;color:var(--red);margin:12px 0 4px}
+  .card .role{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#a06a1a;margin-bottom:18px}
+  .card p{font-size:clamp(13px,2.4vw,15px);line-height:1.7;font-weight:300}
+  .card .sign{margin-top:22px;font-size:12px;font-weight:600;color:var(--red)}
+  .card .close{position:absolute;right:12px;top:10px;border:none;background:none;font-size:22px;cursor:pointer;color:#a06a1a}
+  .card .btn{margin-top:20px;border:none;cursor:pointer;font:600 13px 'Unbounded',sans-serif;
+    background:var(--red);color:var(--cream);padding:12px 22px;border-radius:40px}
+  .confetti{position:fixed;top:-10px;z-index:25;pointer-events:none;font-size:18px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+  /* музика */
+  .music{position:fixed;right:16px;bottom:16px;z-index:15;display:flex;align-items:center;gap:10px;
+    background:rgba(74,3,9,.92);border:2px solid var(--gold);border-radius:40px;padding:8px 16px 8px 8px;
+    box-shadow:0 8px 24px rgba(0,0,0,.45)}
+  .music button{border:none;cursor:pointer;font:600 12px 'Unbounded',sans-serif;display:flex;align-items:center;gap:6px}
+  .music #musicBtn{background:var(--gold);color:var(--red-dark);border-radius:30px;padding:9px 14px}
+  .music #nextBtn{background:none;color:var(--gold);font-size:18px;padding:4px}
+  .music .vol{display:flex;align-items:center;gap:6px;color:var(--gold-soft);font-size:15px}
+  .music input{width:110px;accent-color:var(--gold);cursor:pointer}
+  .music .vol b{font-size:10px;font-weight:600;min-width:32px;text-align:right}
+  .music.pulse{animation:pulse 1.6s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(243,195,91,.6)}50%{box-shadow:0 0 0 10px rgba(243,195,91,0)}}
+  footer{position:relative;z-index:2;text-align:center;font-size:11px;opacity:.7;padding-bottom:80px}
+
+  @media (max-width:760px){
+    .row.team{grid-template-columns:repeat(2,1fr);gap:26px 18px}
+    .env{max-width:170px}
+    .lead .env{max-width:250px}
+    .music{left:12px;right:12px;bottom:12px;justify-content:space-between}
+    .music input{width:100%}
+    .music .vol{flex:1}
+  }
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="garland" aria-hidden="true"></div>
+
+<main>
+  <div class="from">Від команди Online&amp;Offline Care</div>
+  <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
+  <div class="to">NonUA accounting team, ці конвертики — для вас. У кожному — особливе побажання.</div>
+  <div class="hint">Натисни на свій конвертик 🎁 (і не забудь увімкнути звук)</div>
+
+  <div class="row lead" id="lead"></div>
+  <div class="row team" id="team"></div>
+</main>
+
+<footer>З любов'ю, команда Online&amp;Offline Care 💛</footer>
+
+<div class="music pulse" id="musicBox">
+  <button id="musicBtn">🎵 Увімкнути музику</button>
+  <button id="nextBtn" aria-label="Наступна мелодія" title="Наступна мелодія">⏭</button>
+  <label class="vol">🔉<input id="vol" type="range" min="0" max="100" step="5" value="50" aria-label="Гучність музики"><b id="volVal">50%</b></label>
+</div>
+<audio id="player" preload="auto"></audio>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true">
+  <div class="card">
+    <button class="close" id="closeX" aria-label="Закрити">✕</button>
+    <div class="deco">✨🎄✨</div>
+    <h2 id="cName"></h2>
+    <div class="role" id="cRole"></div>
+    <p id="cText"></p>
+    <div class="sign">З любов'ю, команда Online&amp;Offline Care 💛</div>
+    <button class="btn" id="closeBtn">Закрити конвертик</button>
+  </div>
+</div>
+
+<script>
+// Побажання: перший — тімлідці, далі 10 колег
+const LEAD = {nick:'Lazurit', role:'Тімлідка NonUA accounting team',
+  text:'Дорога Lazurit! Дякуємо, що ведеш цю команду так тепло й упевнено. Хай 2027 рік буде роком миру, спокою і нових доріг — аж до шляху Каміно, про який ти мрієш. Хай поруч завжди будуть люди, які підставлять плече, а кожен тиждень закінчується відчуттям «ми це зробили»!'};
+const TEAM = [
+  {nick:'Orleans', text:'Хай 2027-й принесе те, про що ми всі мріємо: мир і повернення додому всіх наших. А ще — квитки до Нью-Йорка й Бостона, марафон по життю в приємному темпі і щоб круті колеги завжди були поруч.'},
+  {nick:'Dreamer', text:'Хай майбутнє стане хоч трошки передбачуванішим, а сюрпризи — лише приємними. Бажаємо здоров\'я, сміливих можливостей і подорожей одразу в кілька країн: Карпати, Португалія, Майорка, Корея — чом би й ні?'},
+  {nick:'Iminel', text:'Бажаємо тобі мирних ранків і тихих вечорів, нових книжок, вечірніх пробіжок і місць, від яких перехоплює подих — від Подільських Товтр до Ірландії.'},
+  {nick:'Avicenna', text:'Хай дорослішання 2026-го перетвориться на впевненість і спокій у 2027-му. Затишку вдома, теплих людей поруч і радості в простих речах. А подорожі хай почекають, поки самі тебе не покличуть 😉'},
+  {nick:'Karat', text:'Хай обидві твої цілі виконаються, а стабільність стане суперсилою. Плани, мрії, родина — нехай усе складається легко. І обов\'язково — Карпати й гори, які заряджають на весь рік.'},
+  {nick:'Orhidea', text:'У тебе вже є власна зірка — тож хай 2027-й світить так само яскраво! Бажаємо легкості в роботі, приємних сюрпризів і Італії з її сонцем, пастою та вузенькими вуличками.'},
+  {nick:'Tarnik', text:'Хай 2027 рік буде про приємні зміни, рух уперед і творчість, яка надихає. Щастя й здоров\'я тобі та твоїй родині — і щоб у святковому сіні траплялися лише монетки 😉'},
+  {nick:'Carrera', text:'Бажаємо найголовнішого — кінця війни. А ще — здати на права з першого разу і поїхати власним авто хоч до Мадейри, Іспанії чи Італії. Хай постійну телепортацію 2026-го змінить спокійний і щасливий рік.'},
+  {nick:'Finguard', text:'Хай 2027-й принесе перемогу України, а з нею — спокій і нові горизонти. Бажаємо, щоб навчання давало плоди, Карпати кликали, а міні-детектор валют знаходив лише справжні гроші — і щоб їх було багато 😄'},
+  {nick:'Solloist', text:'Хай 2027 рік стане тим самим чудом, на яке ти чекаєш. Більше поїздок, затишку вдома, теплого кота під боком і Хорватії з її лагідним морем.'}
+];
+
+// Малюємо конверти
+function envHTML(p, i){
+  return `<button class="env" data-i="${i}" aria-label="Конвертик для ${p.nick}">
+    <span class="back"></span><span class="letter"></span><span class="front"></span>
+    <span class="flap"></span><span class="seal">❄</span><span class="name">для ${p.nick}</span></button>`;
+}
+const ALL = [LEAD, ...TEAM];
+document.getElementById('lead').innerHTML = envHTML(LEAD, 0);
+document.getElementById('team').innerHTML = TEAM.map((p,i)=>envHTML(p,i+1)).join('');
+
+// Гірлянда
+const g = document.querySelector('.garland');
+g.innerHTML = '<i></i>'.repeat(Math.max(12, Math.round(innerWidth/55)));
+
+// Відкриття конверта
+const modal = document.getElementById('modal');
+document.querySelectorAll('.env').forEach(el=>{
+  el.addEventListener('click', ()=>{
+    startMusic();
+    const p = ALL[+el.dataset.i];
+    el.classList.add('open');
+    setTimeout(()=>{
+      document.getElementById('cName').textContent = p.nick;
+      document.getElementById('cRole').textContent = p.role || 'NonUA accounting team';
+      document.getElementById('cText').textContent = p.text;
+      modal.classList.add('show');
+      confetti();
+      chime();
+    }, 900);
+  });
+});
+function closeCard(){
+  modal.classList.remove('show');
+  document.querySelectorAll('.env.open').forEach(e=>{e.classList.remove('open');e.classList.add('opened')});
+}
+document.getElementById('closeX').onclick = closeCard;
+document.getElementById('closeBtn').onclick = closeCard;
+modal.addEventListener('click', e=>{ if(e.target===modal) closeCard(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeCard(); });
+
+function confetti(){
+  const items = ['✨','❄','⭐','🎉','💛'];
+  for(let k=0;k<26;k++){
+    const s=document.createElement('div'); s.className='confetti';
+    s.textContent=items[k%items.length];
+    s.style.left=Math.random()*100+'vw';
+    s.style.animationDuration=(2.2+Math.random()*2)+'s';
+    s.style.animationDelay=(Math.random()*.6)+'s';
+    document.body.appendChild(s); setTimeout(()=>s.remove(),5000);
+  }
+}
+
+// Сніг
+const cv=document.getElementById('snow'), cx=cv.getContext('2d'); let flakes=[];
+function resize(){cv.width=innerWidth;cv.height=innerHeight;
+  flakes=Array.from({length:Math.round(innerWidth/9)},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,
+  r:1+Math.random()*2.6,s:.4+Math.random()*1.1,w:Math.random()*6.28}))}
+addEventListener('resize',resize); resize();
+(function tick(){cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.85)';
+  for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.4;if(f.y>cv.height){f.y=-5;f.x=Math.random()*cv.width}
+  cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.28);cx.fill()}requestAnimationFrame(tick)})();
+
+// Музика: плейлист з «Різдвяної навколосвітньої подорожі»
+const TRACKS=['music1.mp3','music2.mp3'];
+let ti=0, playing=false;
+const player=document.getElementById('player'), vol=document.getElementById('vol'),
+      volVal=document.getElementById('volVal'), btn=document.getElementById('musicBtn'),
+      box=document.getElementById('musicBox');
+player.src=TRACKS[0]; player.volume=vol.value/100;
+player.addEventListener('ended',()=>{ ti=(ti+1)%TRACKS.length; player.src=TRACKS[ti]; player.play(); });
+function setBtn(){ btn.textContent = playing ? '⏸ Пауза' : '🎵 Увімкнути музику'; }
+function startMusic(){
+  if(playing) return;
+  player.play().then(()=>{ playing=true; box.classList.remove('pulse'); setBtn(); }).catch(()=>{});
+}
+function stopMusic(){ player.pause(); playing=false; setBtn(); }
+btn.onclick=()=> playing?stopMusic():startMusic();
+document.getElementById('nextBtn').onclick=()=>{ ti=(ti+1)%TRACKS.length; player.src=TRACKS[ti]; playing=false; startMusic(); };
+vol.oninput=()=>{ player.volume=vol.value/100; volVal.textContent=vol.value+'%'; };
+// Легкий дзвіночок при відкритті конверта
+let ac=null;
+function chime(){
+  try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); const t=ac.currentTime;
+    [1568,1175,932].forEach((f,k)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.connect(g);g.connect(ac.destination);
+      g.gain.setValueAtTime(0,t+k*.09);g.gain.linearRampToValueAtTime(.05*vol.value/100,t+k*.09+.01);
+      g.gain.exponentialRampToValueAtTime(.0005,t+k*.09+1);o.start(t+k*.09);o.stop(t+k*.09+1)}); }catch(e){}
+}
+</script>
+</body>
+</html>
