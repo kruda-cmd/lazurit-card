@@ -16,39 +16,33 @@
   html,body{min-height:100%}
   body{
     font-family:'Unbounded',sans-serif;color:var(--cream);
-    background:radial-gradient(ellipse at 50% 0%,#d11a2a 0%,var(--red) 35%,var(--red-dark) 75%,var(--red-deep) 100%) fixed;
+    background:#8f0b16 url('bg.webp') center/cover fixed;
     overflow-x:hidden;
   }
   #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
 
-  /* гірлянда */
-  .garland{position:relative;z-index:2;height:44px;display:flex;justify-content:space-around;
-    padding:0 2vw;border-top:2px solid rgba(0,0,0,.35)}
-  .garland i{width:12px;height:18px;border-radius:50%;margin-top:8px;display:block;
-    animation:blink 2.4s infinite ease-in-out;box-shadow:0 0 12px currentColor}
-  .garland i:nth-child(4n+1){color:#ffd25e;background:#ffd25e}
-  .garland i:nth-child(4n+2){color:#5ee07a;background:#5ee07a;animation-delay:.6s}
-  .garland i:nth-child(4n+3){color:#5ec8ff;background:#5ec8ff;animation-delay:1.2s}
-  .garland i:nth-child(4n+4){color:#ff8fd0;background:#ff8fd0;animation-delay:1.8s}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
-
-  main{position:relative;z-index:2;max-width:1280px;margin:0 auto;padding:24px 28px 110px;text-align:center}
-  .from{font-size:clamp(13px,1.4vw,16px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);opacity:.9}
-  h1{font-weight:800;font-size:clamp(30px,6vw,64px);line-height:1.05;margin:14px 0 6px;
-    color:var(--gold);text-shadow:0 3px 0 var(--red-deep),0 0 30px rgba(243,195,91,.35)}
-  h1 small{display:block;font-weight:400;font-size:.45em;color:var(--cream);margin-top:10px;text-shadow:none}
-  .to{font-size:clamp(17px,1.6vw,21px);margin:18px auto 8px;max-width:760px;line-height:1.5}
-  .hint{font-size:15px;opacity:.8;margin-bottom:40px}
+  main{position:relative;z-index:2;max-width:none;margin:0 auto;padding:clamp(40px,6vw,90px) clamp(18px,5vw,90px) 130px;text-align:center}
+  .plate{display:inline-block;max-width:1000px;padding:clamp(22px,3vw,36px) clamp(22px,4vw,56px);margin-bottom:clamp(40px,5vw,70px);
+    background:linear-gradient(180deg,rgba(60,0,8,.88),rgba(40,0,5,.88));border:2px solid var(--gold);border-radius:26px;
+    box-shadow:0 18px 40px rgba(0,0,0,.45),inset 0 0 0 6px rgba(243,195,91,.12)}
+  .from{font-size:clamp(14px,1.4vw,19px);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:600}
+  h1{font-weight:800;font-size:clamp(36px,6vw,84px);line-height:1.05;margin:14px 0 6px;
+    color:var(--gold);text-shadow:0 3px 0 #3a0006,0 6px 18px rgba(0,0,0,.55)}
+  h1 small{display:block;font-weight:600;font-size:.45em;color:#fff;margin-top:12px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .to{font-size:clamp(18px,1.9vw,26px);margin:20px auto 8px;max-width:860px;line-height:1.5;color:#fff;font-weight:400}
+  .hint{font-size:clamp(15px,1.4vw,19px);color:var(--gold-soft);margin-top:12px}
 
   /* конверти */
-  .row{display:grid;gap:34px 26px;justify-items:center}
-  .row.lead{grid-template-columns:1fr;margin-bottom:46px}
-  .row.team{grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:22px}
-  .env{position:relative;width:100%;max-width:600px;aspect-ratio:3/2;cursor:pointer;perspective:700px;
+  .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,48px);justify-items:stretch}
+  .row.lead{margin-bottom:clamp(24px,3vw,48px)}
+  .row.lead .env{grid-column:2}
+  .row.team .env:last-child:nth-child(3n+1){grid-column:2}
+  .row.team{margin-bottom:22px}
+  .env{position:relative;width:100%;max-width:none;aspect-ratio:3/2;cursor:pointer;perspective:700px;
     border:none;background:none;font:inherit;color:inherit;transition:transform .25s}
   .env:hover{transform:translateY(-8px) rotate(-.6deg)}
   .env:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:8px}
-  .lead .env{max-width:720px}
+  .lead .env{max-width:none}
   .env .back{position:absolute;inset:0;border-radius:8px;background:linear-gradient(160deg,#e23a3f,#a10e1a);
     box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 0 0 2px rgba(243,195,91,.55)}
   .env .letter{position:absolute;left:8%;right:8%;top:10%;height:80%;background:var(--cream);border-radius:4px;
@@ -63,9 +57,9 @@
     border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--gold) 45%,#b8862a);
     box-shadow:0 3px 8px rgba(0,0,0,.4);display:grid;place-items:center;color:var(--red-dark);
     font-size:clamp(22px,3.4vw,44px);transition:opacity .3s}
-  .env .name{position:absolute;left:0;right:0;bottom:9%;z-index:4;font-size:clamp(18px,2.2vw,28px);
+  .env .name{position:absolute;left:0;right:0;bottom:9%;z-index:4;font-size:clamp(18px,2vw,32px);text-shadow:0 2px 6px rgba(0,0,0,.45);
     font-weight:600;color:var(--gold-soft);letter-spacing:.04em}
-  .lead .env .name{font-size:clamp(20px,2.8vw,34px)}
+  .lead .env .name{font-size:clamp(18px,2vw,32px)}
   .env .back,.env .front,.env .flap{border-radius:14px}
   .env.open .flap{transform:rotateX(180deg);z-index:0}
   .env.open .seal{opacity:0}
@@ -107,25 +101,31 @@
   footer{position:relative;z-index:2;text-align:center;font-size:11px;opacity:.7;padding-bottom:80px}
 
   @media (max-width:760px){
-    main{padding:18px 16px 110px}
-    .row.team{grid-template-columns:1fr;gap:26px}
-    .env{max-width:440px}
-    .lead .env{max-width:440px}
+    main{padding:28px 18px 120px}
+    body{background-attachment:scroll;background-size:auto 100vh;background-repeat:repeat-y}
+    .row{grid-template-columns:1fr}
+    .row.lead .env,.row.team .env:last-child:nth-child(3n+1){grid-column:auto}
+    .music #musicBtn{white-space:nowrap;font-size:11px;padding:9px 12px}
+    .env{max-width:460px;justify-self:center}
     .music{left:12px;right:12px;bottom:12px;justify-content:space-between}
-    .music input{width:auto;flex:1;min-width:70px}
+    .music input{width:auto;flex:1;min-width:40px}
+    .music{gap:6px;padding-right:10px}
+    .music .vol{min-width:0}
+    .music .vol b{display:none}
     .music .vol{flex:1}
   }
 </style>
 </head>
 <body>
 <canvas id="snow"></canvas>
-<div class="garland" aria-hidden="true"></div>
 
 <main>
-  <div class="from">Від команди Online&amp;Offline Care</div>
-  <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
-  <div class="to">NonUA accounting team, ці конвертики — для вас. У кожному — особливе побажання.</div>
-  <div class="hint">Натисни на свій конвертик 🎁 (і не забудь увімкнути звук)</div>
+  <div class="plate">
+    <div class="from">Від команди Online&amp;Offline Care</div>
+    <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
+    <div class="to">NonUA accounting team, ці конвертики — для вас. У кожному — особливе побажання.</div>
+    <div class="hint">Натисни на свій конвертик 🎁 (і не забудь увімкнути звук)</div>
+  </div>
 
   <div class="row lead" id="lead"></div>
   <div class="row team" id="team"></div>
@@ -179,9 +179,7 @@ const ALL = [LEAD, ...TEAM];
 document.getElementById('lead').innerHTML = envHTML(LEAD, 0);
 document.getElementById('team').innerHTML = TEAM.map((p,i)=>envHTML(p,i+1)).join('');
 
-// Гірлянда
-const g = document.querySelector('.garland');
-g.innerHTML = '<i></i>'.repeat(Math.max(12, Math.round(innerWidth/55)));
+
 
 // Відкриття конверта
 const modal = document.getElementById('modal');
