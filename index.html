@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Новорічна листівка для NonUA accounting team</title>
@@ -16,7 +17,7 @@
   html,body{min-height:100%}
   body{
     font-family:'Unbounded',sans-serif;color:var(--cream);
-    background:#8f0b16 url('bg.webp') center/cover fixed;
+    background:#8f0b16 url('bg.webp?v=5') center/cover fixed;
     overflow-x:hidden;
   }
   #snow{position:fixed;inset:0;pointer-events:none;z-index:1}
@@ -38,7 +39,7 @@
   .row.lead .env{grid-column:2}
   .row.team .env:last-child:nth-child(3n+1){grid-column:2}
   .row.team{margin-bottom:22px}
-  .env{position:relative;width:100%;max-width:none;aspect-ratio:900/618;cursor:pointer;
+  .env{position:relative;width:100%;max-width:none;aspect-ratio:900/590;cursor:pointer;
     border:none;background:none;font:inherit;color:inherit;padding:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
   .env:focus-visible{outline:3px solid var(--gold);outline-offset:6px;border-radius:14px}
   .env img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;
@@ -50,7 +51,7 @@
   @keyframes glow{0%,100%{opacity:.25}50%{opacity:.7}}
   /* блиск, що пробігає по конверту */
   .env .sheen{position:absolute;inset:0;pointer-events:none;
-    -webkit-mask:url(envelope.webp) center/contain no-repeat;mask:url(envelope.webp) center/contain no-repeat;
+    -webkit-mask:url(envelope.webp?v=6) center/contain no-repeat;mask:url(envelope.webp?v=6) center/contain no-repeat;
     overflow:hidden}
   .env .sheen::before{content:'';position:absolute;top:-10%;bottom:-10%;left:0;width:22%;will-change:transform;
     background:linear-gradient(90deg,transparent,rgba(255,236,190,.28) 35%,rgba(255,255,255,.45) 50%,rgba(255,236,190,.28) 65%,transparent);
@@ -93,16 +94,16 @@
     background:rgba(40,0,5,.72);backdrop-filter:blur(3px)}
   .modal.show{display:flex}
   .card{position:relative;container-type:inline-size;width:min(1150px,96vw,calc((100dvh - 30px) * 1.585));aspect-ratio:1333/841;
-    background:url(paper.webp) center/100% 100% no-repeat;color:#4a0a10;text-align:center;
-    padding:9% 16% 7%;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:url(paper.webp?v=5) center/100% 100% no-repeat;color:#4a0a10;text-align:center;
+    padding:7% 13% 5.5%;display:flex;flex-direction:column;justify-content:center;align-items:center;
     filter:drop-shadow(0 25px 40px rgba(0,0,0,.55));animation:pop .55s cubic-bezier(.2,1.4,.4,1)}
   @keyframes pop{from{transform:scale(.6) translateY(40px);opacity:0}to{transform:none;opacity:1}}
-  .card h2{font-size:8cqw;line-height:1.05;font-weight:800;color:var(--red);margin:0 0 .6cqw}
-  .card .role{font-size:2cqw;letter-spacing:.15em;text-transform:uppercase;color:#a06a1a;margin-bottom:2.2cqw;font-weight:600}
-  .card p{font-size:3.75cqw;line-height:1.5;font-weight:500;color:#3d080d}
-  .card .sign{margin-top:2.6cqw;font-size:2.5cqw;font-weight:700;color:var(--red)}
+  .card h2{font-size:8.2cqw;line-height:1.05;font-weight:800;color:var(--red);margin:0 0 .6cqw}
+  .card .role{font-size:2.3cqw;letter-spacing:.15em;text-transform:uppercase;color:#a06a1a;margin-bottom:2.2cqw;font-weight:600}
+  .card p{font-size:3.95cqw;line-height:1.4;font-weight:500;color:#3d080d}
+  .card .sign{margin-top:2.4cqw;font-size:2.9cqw;font-weight:700;color:var(--red)}
   .card .close{position:absolute;right:3.5%;top:4%;border:none;background:rgba(255,248,230,.85);border-radius:50%;width:3.6cqw;height:3.6cqw;min-width:34px;min-height:34px;font-size:max(18px,2cqw);cursor:pointer;color:#a06a1a;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-  .card .btn{margin-top:2.4cqw;border:none;cursor:pointer;font:600 max(15px,2.3cqw) 'Unbounded',sans-serif;
+  .card .btn{margin-top:2.4cqw;border:none;cursor:pointer;font:600 max(15px,2.6cqw) 'Unbounded',sans-serif;
     background:var(--red);color:var(--cream);padding:1.4cqw 3.4cqw;border-radius:40px}
   .confetti{position:fixed;top:-10px;z-index:25;pointer-events:none;font-size:18px;animation:fall linear forwards}
   @keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
@@ -198,7 +199,7 @@ function envHTML(p, i){
   const tw=[[4,10],[92,6],[97,62],[2,70],[48,-4],[70,96]].map(([x,y],k)=>
     `<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${(i*.37+k*.55)%2.8}s"></span>`).join('');
   return `<button class="env" data-i="${i}" style="--d:${(i*.6)%3.2}s" aria-label="Конвертик для ${p.nick}">
-    <span class="halo"></span><img src="envelope.webp" alt=""><span class="sheen"></span>${tw}<span class="name">для ${p.nick}</span></button>`;
+    <span class="halo"></span><img src="envelope.webp?v=6" alt=""><span class="sheen"></span>${tw}<span class="name">для ${p.nick}</span></button>`;
 }
 const ALL = [LEAD, ...TEAM];
 document.getElementById('lead').innerHTML = envHTML(LEAD, 0);
