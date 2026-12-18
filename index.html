@@ -42,6 +42,7 @@
     translate:clamp(-70px,-4vw,-30px) clamp(24px,2.6vw,44px)}
   .goat{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;
     filter:drop-shadow(0 12px 18px rgba(0,0,0,.5));transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite}
+  .goat.vid{animation:none}
   @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) translateY(-6px)}}
   /* вогники навколо кози */
   .goatBox::before{content:'';position:absolute;left:-10%;right:-10%;top:5%;bottom:-2%;z-index:0;pointer-events:none;
@@ -183,7 +184,7 @@
 <main>
   <div class="hero">
   <div class="plate">
-    <div class="goatBox" id="goatBox"><img class="goat" src="goat.webp?v=1" alt="Святкова коза"></div>
+    <div class="goatBox" id="goatBox"><video class="goat vid" id="goatVid" autoplay muted loop playsinline preload="auto" poster="goat.webp?v=1" aria-label="Святкова коза танцює"><source src="goat-dance.webm?v=1" type="video/webm"></video></div>
     <div class="ptext">
       <div class="from">Від команди Online &amp; Offline Care team</div>
       <h1>Щасливого Різдва<small>і мирного 2027 року! 🎄</small></h1>
@@ -349,6 +350,11 @@ document.querySelectorAll('.env').forEach(el=>{
 
 // Вогники навколо кози
 (function(){
+  // Safari не показує прозоре webm — там лишаємо картинку кози
+  const gv=document.getElementById('goatVid');
+  const noAlpha=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
+  if(gv&&noAlpha){const im=new Image();im.className='goat';im.src='goat.webp?v=1';im.alt='Святкова коза';gv.replaceWith(im);}
+  else if(gv){gv.play().catch(()=>{});}
   const box=document.getElementById('goatBox'), C=['#ffd76a','#fff1c2','#ffb347','#ffe9a8','#ff9a8a'];
   for(let k=0;k<60;k++){
     const e=document.createElement('span'); const star=Math.random()<.3;
