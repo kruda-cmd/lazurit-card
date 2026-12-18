@@ -226,7 +226,7 @@
 
 <script>
 // Побажання: перший — тімлідці, далі 10 колег
-const LEAD = {nick:'Lazurit', role:'Тімлідка NonUA accounting team',
+const LEAD = {nick:'Lazurit', role:'Тімлід NonUA accounting team',
   text:'Дорога Lazurit! Дякуємо, що ведеш цю команду так тепло й упевнено. Хай 2027 рік буде роком миру, спокою і нових доріг — аж до шляху Каміно, про який ти мрієш. Хай поруч завжди будуть люди, які підставлять плече, а кожен тиждень закінчується відчуттям «ми це зробили»!'};
 const TEAM = [
   {nick:'Orleans', text:'Хай 2027-й принесе те, про що ми всі мріємо: мир і повернення додому всіх наших. А ще — квитки до Нью-Йорка й Бостона, марафон по життю в приємному темпі і щоб круті колеги завжди були поруч.'},
@@ -356,8 +356,11 @@ document.querySelectorAll('.env').forEach(el=>{
   // Safari не показує прозоре webm — там лишаємо картинку кози
   const gv=document.getElementById('goatVid');
   const noAlpha=/^((?!chrome|android|crios|fxios|edg).)*safari/i.test(navigator.userAgent);
-  if(gv&&noAlpha){const im=new Image();im.className='goat';im.src='goat.webp?v=1';im.alt='Святкова коза';gv.replaceWith(im);}
-  else if(gv){gv.play().catch(()=>{});}
+  // iPhone/iPad (усі браузери там на Safari) і Safari: замість відео — анімована прозора картинка
+  const isIOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const toImg=()=>{if(!gv.isConnected)return;const im=new Image();im.className='goat';im.src='goat-dance.webp?v=1';im.alt='Святкова коза танцює';gv.replaceWith(im);};
+  if(gv&&(noAlpha||isIOS)) toImg();
+  else if(gv){gv.addEventListener('error',toImg,true);gv.play().catch(()=>{});setTimeout(()=>{if(gv.readyState<2)toImg();},4000);}
   const box=document.getElementById('goatBox'), C=['#ffd76a','#fff1c2','#ffb347','#ffe9a8','#ff9a8a'];
   for(let k=0;k<60;k++){
     const e=document.createElement('span'); const star=Math.random()<.3;
